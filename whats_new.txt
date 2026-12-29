@@ -1,0 +1,3 @@
+[[
+ - Item sets are now maintained here instead of in AutoBar, which requires this addon.
+]]
