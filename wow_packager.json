@@ -1,0 +1,37 @@
+{
+	"all": {
+		"toc_file": "MuffinLibPTSets.toc",
+		"zip_path": "%WOW_BUILD_DIR%/MuffinLibPTSets_%VER%.zip",
+		"zip_root": "MuffinLibPTSets",
+		"ignored_files": [
+			".gitignore",
+			".luacheckrc"
+		],
+		"ignored_suffixes": [
+			".bat",
+			".txt",
+			".json",
+			".md",
+			".toc",
+			".py",
+			".csv",
+			".code-workspace"
+		],
+		"force_files": [
+			"MuffinLibPTSets.toc"
+		],
+		"force_dirs": [
+			"libs",
+			"retail",
+			"camelot",
+			"classic",
+			"bcc",
+			"wrath",
+			"cata",
+			"mop"
+		],
+		"whats_new": "whats_new.txt",
+		"skip_ftp": false,
+		"curse_project_id": 83013
+	}
+}

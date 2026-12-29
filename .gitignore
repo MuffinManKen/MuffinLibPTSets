@@ -1,0 +1,3 @@
+__pycache__/
+tools/miner_*.log
+tools/wowhead_*cache_*
