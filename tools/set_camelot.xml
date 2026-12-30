@@ -130,6 +130,25 @@
 		<Exclusion ftype="muffin_data" field="item_name" pattern="boss x loot x|\btest item\b" />
 	</Set>
 
+	<!-- Mage scrolls that are deciphered with the Comprehension skill. Not the finished "Scroll of ..." items that come from them. -->
+	<Set name="Muffin.Misc.Decipherable">
+		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="a mage can decipher this with their comprehension skill" />
+	</Set>
+
+	<!-- Finished Mage scrolls. Leaves out the ones that upgrade one specific weapon, and any without a use effect. -->
+	<Set name="Muffin.Misc.MageScroll.General">
+		<Inclusion ftype="muffin_data" field="item_name" pattern="^scroll of " />
+		<Intersect ftype="muffin_data" field="item_type" value="Consumable" />
+		<Intersect ftype="muffin_data" field="tooltip_single" pattern="classes: mage(?!,)" />
+		<Intersect ftype="muffin_data" field="tooltip_single" pattern="\buse:" />
+		<Exclusion ftype="muffin_data" field="tooltip_single" pattern="use: imbue a |to create a powerful weapon" />
+	</Set>
+	<Set name="Muffin.Misc.MageScroll.Weapon">
+		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="use: imbue a \w+ with magic" />
+		<Intersect ftype="muffin_data" field="item_type" value="Consumable" />
+		<Intersect ftype="muffin_data" field="tooltip_single" pattern="classes: mage(?!,)" />
+	</Set>
+
 	<Set name="Muffin.Misc.Hearth">
 		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="teleports the caster|returns you to.*hearthstone location|recalls you to" />
 	</Set>

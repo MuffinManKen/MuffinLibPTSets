@@ -114,8 +114,12 @@ Each file lists the game versions it has data for. A set with fewer versions tha
 
 - **Muffin.Misc**
   - CraftingKnowledge (Retail)
+  - Decipherable (Forever)
   - Hearth
   - Housing (Retail)
+  - MageScroll
+    - General (Forever)
+    - Weapon (Forever)
   - Openable
   - Quest (Retail, Forever, Classic Era, TBC, Wrath, Mists)
   - Repair (Retail, Mists)
