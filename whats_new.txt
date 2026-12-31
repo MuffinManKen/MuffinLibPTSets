@@ -1,3 +1,7 @@
 [[
- - Item sets are now maintained here instead of in AutoBar, which requires this addon.
+ - Forever: Added Muffin.Misc.Decipherable, Muffin.Misc.MageScroll.(General, Weapon)
+ - Forever doesn't split Elixirs into subcategories, so neither do we.
+ - Forever: Updated Flasks.
+ - Forever: Removed unused Fishing sets, as well as Feasts and Haste Drums.
+ - Forever: Mana Stones are now mined.
 ]]

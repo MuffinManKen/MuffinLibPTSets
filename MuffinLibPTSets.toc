@@ -2,7 +2,7 @@
 ## Title: Muffin|cFF00FF00LibPTSets
 ## Notes: Adds a number of great new item sets to LibPeriodicTable
 ## Author: MuffinManKen
-## Version: 2.0.1
+## Version: 2.0.2
 ## DefaultState: enabled
 ## X-Website: http://www.MuffinManGames.com
 ## X-Category: Library
