@@ -472,10 +472,15 @@ def filter_set_by_muffin_data(set_data, field, pattern, neg_pattern):
 	return new_set
 
 def search_muffin_data(p_field, p_pattern, p_value):
+	# Some fields are only on some items, like item_spell_name. If none have it, the rule has a typo.
+	items = {item_id: item[p_field] for item_id, item in g_muffin_data.items() if p_field in item}
+	if not items:
+		sys.exit(f"ERROR: no item has a field called {p_field}")
+
 	if (p_pattern):
-		data_tmp = [item_id for item_id in g_muffin_data if re.search(p_pattern, g_muffin_data[item_id][p_field], re.IGNORECASE)]
+		data_tmp = [item_id for item_id, data in items.items() if re.search(p_pattern, data, re.IGNORECASE)]
 	elif (p_value):
-		data_tmp = [item_id for item_id in g_muffin_data if str(p_value) == str(g_muffin_data[item_id][p_field])]
+		data_tmp = [item_id for item_id, data in items.items() if str(p_value) == str(data)]
 	else:
 		print ("Searching muffin data but pattern and value are blank")
 		exit()

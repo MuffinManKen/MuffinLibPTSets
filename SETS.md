@@ -39,11 +39,11 @@ Each file lists the game versions it has data for. A set with fewer versions tha
 
 ## LibPT-Muffin.Elixirs
 
-*Retail, Classic Era, TBC, Wrath, Cataclysm, Mists*
+*All versions*
 
-- **Muffin.Elixir**
-  - Battle
-  - Guardian
+- **Muffin.Elixir** (one set, not split, in Forever)
+  - Battle (Retail, Classic Era, TBC, Wrath, Cataclysm, Mists)
+  - Guardian (Retail, Classic Era, TBC, Wrath, Cataclysm, Mists)
 
 ## LibPT-Muffin.Explosives
 
@@ -53,7 +53,7 @@ Each file lists the game versions it has data for. A set with fewer versions tha
 
 ## LibPT-Muffin.Flasks
 
-*Retail, Classic Era, TBC, Wrath, Cataclysm, Mists*
+*All versions*
 
 - **Muffin.Flask**
 

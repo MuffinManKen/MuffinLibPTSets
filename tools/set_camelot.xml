@@ -1,21 +1,10 @@
 <SetFile url_root="https://www.wowhead.com/forever/">
 
-	<Set name="Muffin.Drum.Haste">
-		<Inclusion ftype="muffin_data" field="item_name" pattern="drum" />
-		<Intersect ftype="muffin_data" field="tooltip_single" pattern="haste" />
-		<Intersect ftype="muffin_data" field="item_type" value="Consumable" />
-	</Set>
 
-
-	<Set name="Muffin.Elixir.Battle">
-		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="battle elixir" />
+	<!-- Forever doesn't split elixirs into Battle and Guardian -->
+	<Set name="Muffin.Elixir">
+		<Inclusion ftype="muffin_data" field="item_sub_type" value="Elixirs" />
 		<Intersect ftype="muffin_data" field="item_type" value="Consumable" />
-		<Exclusion ftype="muffin_data" field="tooltip_single" pattern="counts as" />
-	</Set>
-	<Set name="Muffin.Elixir.Guardian">
-		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="guardian elixir" />
-		<Intersect ftype="muffin_data" field="item_type" value="Consumable" />
-		<Exclusion ftype="muffin_data" field="tooltip_single" pattern="counts as" />
 	</Set>
 
 
@@ -30,8 +19,7 @@
 	</Set>
 
 	<Set name="Muffin.Flask">
-		<Inclusion ftype="muffin_data" field="item_sub_type" value="Flasks &amp; Phials" />
-		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="counts as both" />
+		<Inclusion ftype="muffin_data" field="item_sub_type" value="Flasks" />
 		<Intersect ftype="muffin_data" field="item_type" value="Consumable" />
 	</Set>
 
@@ -73,13 +61,6 @@
 		<Intersect ftype="muffin_data" field="tooltip_single" pattern="restores? [\d,]+%? (?:of your (?:maximum )?)?(?:mana(?: and (?:[\d,]+%? )?health)?|health and (?:[\d,]+%? )?mana)(?: every second)? (?:over|per second for)" />
 		<Intersect ftype="muffin_data" field="item_type" value="Consumable" />
 		<Intersect ftype="muffin_data" field="tooltip_single" pattern="well fed|increase|gain " />
-	</Set>
-
-	<Set name="Muffin.Food.Feast">
-		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="set out a [\D]+ feast" />
-		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="place a [\D]+ feast" />
-		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="feed up to [\d]+ people" />
-		<Intersect ftype="muffin_data" field="item_type" value="Consumable" />
 	</Set>
 
 
@@ -178,12 +159,8 @@
 
 
 	<Set name="Muffin.Stones.Mana">
-		<Inclusion ftype="static">
-			<Item id="5514" name="Mana Agate" />
-			<Item id="5513" name="Mana Jade" />
-			<Item id="8007" name="Mana Citrine" />
-			<Item id="8008" name="Mana Ruby" />
-		</Inclusion>
+		<Inclusion ftype="muffin_data" field="item_spell_name" value="Replenish Mana" />
+		<Intersect ftype="muffin_data" field="tooltip_single" pattern="conjured item" />
 	</Set>
 	<Set name="Muffin.Stones.Health">
 		<Inclusion ftype="muffin_data" field="item_name" pattern="^(Minor |Lesser |Greater |Major )?Healthstone$" />
@@ -197,10 +174,6 @@
 	<Set name="Muffin.Stones.Spellstone">
 		<Inclusion ftype="muffin_data" field="item_name" pattern="^(Greater |Major )?Spellstone$" />
 	</Set>
-	<Set name="Muffin.Mounts.Item">
-		<Inclusion ftype="wowhead" url="mount-items" />
-	</Set>
-
 	<Set name="Muffin.Mounts.Paladin">
 		<Inclusion ftype="static">
 			<Spell id="23214" name="Summon Charger" />
@@ -224,23 +197,18 @@
 
 
 
-	<Set name="Muffin.Skill.Fishing.Pole">
-		<Inclusion ftype="wowhead" url="items/weapons/fishing-poles"/>
+	<Set name="Muffin.Skill.Fishing.Lure">
+		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="\buse: when applied to your fishing pole" />
+		<Intersect ftype="muffin_data" field="item_type" value="Consumable" />
 	</Set>
-	<Set name="Muffin.Skill.Fishing.Rare Fish.Legion">
-		<Inclusion ftype="static">
-		</Inclusion>
+	<Set name="Muffin.Skill.Fishing.Misc">
+		<Inclusion ftype="muffin_data" field="tooltip_single" pattern="\buse:.*(increase your fishing skill by|fishing line on your fishing pole)" />
+		<Intersect ftype="muffin_data" field="item_type" value="Consumable" />
+	</Set>
+	<Set name="Muffin.Skill.Fishing.Pole">
+		<Inclusion ftype="muffin_data" field="item_sub_type" value="Fishing Pole" />
 	</Set>
 
 </SetFile>
 
 
-<!--
-Regex test data:
-Use: Restores 4410 mana over 30 sec.  Must remain seated while drinking. Also increases your Spirit by 10 for 10 min.
-Use: Restores 874.8 health over 27 sec.  Must remain seated while eating.
-Use: Restores 4410 health and 4410 mana over 30 sec.  Must remain seated while eating.
-Use: Restores 874.8 health over 27 sec.   Must remain seated while eating.   If you eat for 10 seconds will also increase your Agility by 10 for 10 min.
-Use: Restores 1933.2 health over 27 sec.  Must remain seated while eating. Also increases your Strength by 10 for 10 min.
-Use: Restores 2148 health over 30 sec.  Must remain seated while eating.  If you spend at least 10 seconds eating you will become well fed and gain 20 Strength for 15 min.
--->
